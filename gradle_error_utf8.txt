@@ -1,0 +1,182 @@
+﻿> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac FAILED
+Java compiler version 24 has deprecated support for compiling with source/target version 8.
+Try one of the following options:
+    1. [Recommended] Use Java toolchain with a lower language version
+    2. Set a higher source/target version
+    3. Use a lower version of the JDK running the build (if you're not using Java toolchain)
+For more details on how to configure these settings, see https://developer.android.com/build/jdks.
+To suppress this warning, set android.javaCompile.suppressSourceTargetDeprecationWarning=true in gradle.properties.
+.\gradlew : warning: 
+[options] source value 8 
+is obsolete and will be 
+removed in a future 
+release
+At line:1 char:1
++ .\gradlew assembleDebug 
+2>&1 > gradle_output.txt
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (w  
+  arning: [optio... fut   
+ ure release:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+warning: [options] target 
+value 8 is obsolete and 
+will be removed in a 
+future release
+warning: [options] To 
+suppress warnings about 
+obsolete options, use 
+-Xlint:-options.
+C:\Users\Acer\OneDrive\Des
+ktop\SEM IV\MAD\Pixcribe\a
+pp\src\main\java\com\examp
+le\pixcribe\data\repositor
+y\CaptionRepository.java:3
+6: error: cannot find 
+symbol
+    private final 
+ApiService apiService;
+                  ^
+  symbol:   class 
+ApiService
+  location: class 
+CaptionRepository
+C:\Users\Acer\OneDrive\Des
+ktop\SEM IV\MAD\Pixcribe\a
+pp\src\main\java\com\examp
+le\pixcribe\ui\caption\Cap
+tionSuggestionActivity.jav
+a:19: error: cannot find 
+symbol
+import com.example.pixcrib
+e.data.remote.CaptionRepos
+itory;
+                          
+             ^
+  symbol:   class 
+CaptionRepository
+  location: package com.ex
+ample.pixcribe.data.remote
+C:\Users\Acer\OneDrive\Des
+ktop\SEM IV\MAD\Pixcribe\a
+pp\src\main\java\com\examp
+le\pixcribe\ui\caption\Cap
+tionSuggestionActivity.jav
+a:27: error: cannot find 
+symbol
+    private 
+CaptionRepository 
+repository;
+            ^
+  symbol:   class 
+CaptionRepository
+  location: class 
+CaptionSuggestionActivity
+3 errors
+3 warnings
+
+[Incubating] Problems report is available at: file:///C:/Users/Acer/OneDrive/Desktop/SEM%20IV/MAD/Pixcribe/build/reports/problems/problems-report.html
+
+FAILURE: Build failed 
+with an exception.
+
+* What went wrong:
+Execution failed for task 
+':app:compileDebugJavaWith
+Javac'.
+> Compilation failed; see 
+the compiler output below.
+  warning: [options] 
+target value 8 is 
+obsolete and will be 
+removed in a future 
+release
+  warning: [options] 
+source value 8 is 
+obsolete and will be 
+removed in a future 
+release
+  C:\Users\Acer\OneDrive\D
+esktop\SEM IV\MAD\Pixcribe
+\app\src\main\java\com\exa
+mple\pixcribe\data\reposit
+ory\CaptionRepository.java
+:36: error: cannot find 
+symbol
+      private final 
+ApiService apiService;
+                    ^
+    symbol:   class 
+ApiService
+    location: class 
+CaptionRepository
+  C:\Users\Acer\OneDrive\D
+esktop\SEM IV\MAD\Pixcribe
+\app\src\main\java\com\exa
+mple\pixcribe\ui\caption\C
+aptionSuggestionActivity.j
+ava:19: error: cannot 
+find symbol
+  import com.example.pixcr
+ibe.data.remote.CaptionRep
+ository;
+                          
+               ^
+    symbol:   class 
+CaptionRepository
+    location: package com.
+example.pixcribe.data.remo
+te
+  C:\Users\Acer\OneDrive\D
+esktop\SEM IV\MAD\Pixcribe
+\app\src\main\java\com\exa
+mple\pixcribe\ui\caption\C
+aptionSuggestionActivity.j
+ava:27: error: cannot 
+find symbol
+      private 
+CaptionRepository 
+repository;
+              ^
+    symbol:   class 
+CaptionRepository
+    location: class 
+CaptionSuggestionActivity
+  warning: [options] To 
+suppress warnings about 
+obsolete options, use 
+-Xlint:-options.
+  3 errors
+  3 warnings
+
+* Try:
+> Check your code and 
+dependencies to fix the 
+compilation error(s)
+> Run with --scan to 
+generate a Build Scan 
+(Powered by Develocity).
+
+BUILD FAILED in 1s
+11 actionable tasks: 1 executed, 10 up-to-date

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+
+    <!-- Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_button"
+            android:src="@drawable/ic_arrow_left"
+            android:contentDescription="Back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Caption Editor"
+            android:textColor="@color/colorText"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="8dp" />
+
+        <Button
+            android:id="@+id/btnAddCaption"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:text="+ Add"
+            android:textSize="12sp"
+            android:background="@drawable/bg_button_outlined"
+            android:textColor="@color/colorAccent"
+            android:paddingHorizontal="14dp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnShare"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:text="Share"
+            android:textSize="12sp"
+            android:background="@drawable/bg_button_outlined"
+            android:textColor="@color/colorAccent"
+            android:paddingHorizontal="14dp"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnExport"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:text="Export"
+            android:textSize="12sp"
+            android:background="@drawable/bg_button_accent"
+            android:textColor="@color/colorText"
+            android:paddingHorizontal="14dp" />
+    </LinearLayout>
+
+    <!-- Canvas -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <ImageView
+            android:id="@+id/ivBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:contentDescription="Image" />
+
+        <com.example.pixcribe.ui.common.CaptionOverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent" />
+    </FrameLayout>
+
+    <!-- Editing panel -->
+    <ScrollView
+        android:id="@+id/editingPanel"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:background="@color/colorCard"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/etCaptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Caption text…"
+                android:textColor="@color/colorText"
+                android:textColorHint="@color/colorTextSecondary"
+                android:background="@drawable/bg_input"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Font size -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                    android:text="Size" android:textColor="@color/colorTextSecondary"
+                    android:textSize="12sp" />
+                <SeekBar android:id="@+id/seekFontSize" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="wrap_content"
+                    android:thumbTint="@color/colorAccent" android:progressTint="@color/colorAccent" />
+                <TextView android:id="@+id/tvFontSizeVal" android:layout_width="36dp"
+                    android:layout_height="wrap_content" android:text="48"
+                    android:textColor="@color/colorText" android:textSize="12sp"
+                    android:gravity="end" android:paddingStart="6dp" />
+            </LinearLayout>
+
+            <!-- Opacity -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+                <TextView android:layout_width="60dp" android:layout_height="wrap_content"
+                    android:text="Opacity" android:textColor="@color/colorTextSecondary"
+                    android:textSize="12sp" />
+                <SeekBar android:id="@+id/seekOpacity" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="wrap_content"
+                    android:thumbTint="@color/colorAccent" android:progressTint="@color/colorAccent" />
+                <View android:layout_width="36dp" android:layout_height="1dp" />
+            </LinearLayout>
+
+            <!-- Style buttons -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="10dp">
+                <Button android:id="@+id/btnBold" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="B" android:textStyle="bold" android:textSize="14sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnItalic" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="I" android:textStyle="italic" android:textSize="14sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnAlignLeft" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="⬅" android:textSize="12sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnAlignCenter" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="≡" android:textSize="12sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnAlignRight" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="➡" android:textSize="12sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" />
+            </LinearLayout>
+
+            <!-- Effects -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="10dp">
+                <Button android:id="@+id/btnShadow" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="34dp"
+                    android:text="Shadow" android:textSize="11sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnGlow" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="34dp"
+                    android:text="Glow" android:textSize="11sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnStroke" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="34dp"
+                    android:text="Stroke" android:textSize="11sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" android:layout_marginEnd="6dp" />
+                <Button android:id="@+id/btnGradient" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="34dp"
+                    android:text="Gradient" android:textSize="11sp"
+                    android:background="@drawable/bg_toggle_button"
+                    android:textColor="@color/colorText" />
+            </LinearLayout>
+
+            <!-- Colors -->
+            <HorizontalScrollView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:scrollbars="none"
+                android:layout_marginBottom="10dp">
+                <LinearLayout android:id="@+id/colorSwatchContainer"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Bottom actions -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/btnCopyCaption" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="Copy Text" android:textSize="12sp"
+                    android:background="@drawable/bg_button_outlined"
+                    android:textColor="@color/colorAccent" android:layout_marginEnd="8dp" />
+                <Button android:id="@+id/btnDeleteCaption" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="36dp"
+                    android:text="Delete" android:textSize="12sp"
+                    android:background="@drawable/bg_button_danger"
+                    android:textColor="@color/colorText" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
